@@ -1,7 +1,5 @@
-"""按号码长度与最长前缀选择本地或出局路由。"""
-
-def resolve(digits, caller, users, routes):
-    """按README中的接口约定与验收场景实现。"""
-    raise NotImplementedError('请完成实验四任务')
-
-# 自动评分流程测试：保留未完成实现。
+"""流程验证用部分实现，仅识别空前缀和自呼，其余仍待完成。"""
+def resolve(digits,caller,users,routes):
+    if digits=='':return {'kind':'INCOMPLETE'}
+    if digits==caller:return {'kind':'SELF_CALL','target':digits}
+    raise NotImplementedError('流程测试尚未实现完整号码路由')
