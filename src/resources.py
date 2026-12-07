@@ -6,9 +6,21 @@ class ResourcePool:
         self.owners = {}
 
     def acquire(self, call_id, keys):
-        """按README中的接口约定与验收场景实现。"""
-        raise NotImplementedError('请完成实验四任务')
+        """先检查全部键，再一次性写入；冲突返回 False 且不改动 owners。"""
+        keys = list(keys)
+        if len(set(keys)) != len(keys):
+            raise ValueError("一次申请中的资源键不能重复")
+        for k in keys:
+            owner = self.owners.get(k)
+            if owner is not None and owner != call_id:
+                return False
+        for k in keys:
+            self.owners[k] = call_id
+        return True
 
     def release(self, call_id):
-        """按README中的接口约定与验收场景实现。"""
-        raise NotImplementedError('请完成实验四任务')
+        """删除本呼叫占用的全部资源，返回删除数量。"""
+        removed = [k for k, v in self.owners.items() if v == call_id]
+        for k in removed:
+            del self.owners[k]
+        return len(removed)
