@@ -2,7 +2,7 @@
 
 使用规范化Vibe Coding完成8分机、2中继的教学交换机。将实验二的T/S交换、实验三的呼叫控制扩展为能够交互操作、运行并发场景、输出话单与统计的完整项目。建议课堂120分钟启动，课后6—8小时完成。实验70分，报告30分。
 
-[全班成绩表](https://github.com/jwentong/experiment04/issues/1)也显示在教师仓库Actions评分运行的Summary中。姓名、完整学号及分项成绩公开显示。
+[全班成绩表](https://github.com/jwentong/experiment04/issues/1)也显示在教师仓库Actions评分运行的Summary中。**当前自动评分流程会在公开PR标题、PR评论、Issue和Actions Summary中关联或显示姓名、完整学号及分项成绩。**教师部署前必须确认已取得公开展示所需授权；未经授权，不得使用公开成绩表，应先改为受限访问的成绩发布流程，并避免在公开PR标题中填写姓名和完整学号。
 
 教学材料：[Word实验PRD](materials/实验四_PRD_小型数字程控交换机综合项目.docx)、[教师讲解PPT](materials/实验四_小型数字程控交换机综合项目_教师讲授版.pptx)、[Word报告模板](materials/实验四_学生实验报告模板.docx)。
 
@@ -58,11 +58,11 @@ Kernel提供Call、enqueue、run、arm、cancel和snapshot。Call包含call_id�
 |旧token或类型不符TIMEOUT|保持状态及资源不变|
 |重复OFFHOOK/ONHOOK、已结束呼叫|不得重复创建、接续或写话单|
 
-同一毫秒的事件按入队顺序处理。DIAL为从摘机起5000ms的总收号时限，数字输入不重置。RING从开始振铃起10000ms。ANSWER、HANGUP、TIMEOUT通过call_id关联，ANSWER和HANGUP仅对外线生效。本地应答用被叫OFFHOOK。
+同一毫秒的事件（包括自动排入队列的TIMEOUT）按实际入队顺序处理，不另设TIMEOUT优先级。恰在截止时刻的用户事件若先入队则先处理，若TIMEOUT先入队则先超时；例如，已在arm计时器前排入的同刻事件先于该TIMEOUT。DIAL为从摘机起5000ms的总收号时限，数字输入不重置。RING从开始振铃起10000ms。ANSWER、HANGUP、TIMEOUT通过call_id关联，ANSWER和HANGUP仅对外线生效。本地应答用被叫OFFHOOK。
 
 finish必须可重复调用：第一次断开话路、释放归属、取消计时、标记ENDED并写一条话单；之后不再修改。仍摘机的本地用户进入waiting，只有真实ONHOOK后才能再次使用。不得把对端hooks强行改成0。
 
-make_record仅接受ENDED呼叫，否则ValueError。字段为call_id、caller、callee（拨打的digits）、start_ms、answer_ms、end_ms、duration_ms、reason、trunk。未应答时answer_ms为null，duration_ms=0；应答时长=end_ms-answer_ms，0ms应答也有效。summarize统计attempts、answered、completed、answer_rate、active、trunks_used、duration_ms、reasons。接通率分母为全部呼叫尝试，零尝试时为0。
+make_record仅接受ENDED呼叫，否则ValueError。字段为call_id、caller、callee（拨打的digits）、start_ms、answer_ms、end_ms、duration_ms、reason、trunk。未应答时answer_ms为null，duration_ms=0；应答时长=end_ms-answer_ms，0ms应答也有效。summarize对Project中的全部呼叫尝试统计：attempts为呼叫数；answered为answer_ms非null的呼叫数（包括answer_ms=0）；completed为state=ENDED的呼叫数；active为尚未ENDED的呼叫数；answer_rate=answered/attempts，零尝试时为0；trunks_used为当前owners中已占用的中继资源数（用于表示实时占用，不累计历史使用）；duration_ms为已结束话单duration_ms之和；reasons为已结束呼叫按reason分组的数量。
 
 ## 5 规范化Vibe Coding操作
 
@@ -116,6 +116,39 @@ python -m venv .venv
 |results/metrics.json|trunk_exhaustion场景的统计|
 |results/resource_timeline.png|中继耗尽与释放复用的资源阶梯图|
 
+以下为必须保持的JSON结构约定；示例中的省略号仅表示其他场景或快照记录，不是文件中的字面内容。
+
+`scenario_results.json`中每个场景一项；`passed`为布尔值，汇总数为整数：
+
+```json
+{
+  "scenarios": [{"name": "local_pcm", "passed": true}],
+  "passed": 20,
+  "total": 20
+}
+```
+
+`cdr.json`是数组；每项包含`scenario`及make_record定义的全部字段：
+
+```json
+[
+  {
+    "scenario": "local_release",
+    "call_id": "C1",
+    "caller": "1001",
+    "callee": "1002",
+    "start_ms": 0,
+    "answer_ms": 800,
+    "end_ms": 1200,
+    "duration_ms": 400,
+    "reason": "NORMAL_CLEAR",
+    "trunk": null
+  }
+]
+```
+
+`metrics.json`是一个summarize统计对象，必须包含`attempts`、`answered`、`completed`、`answer_rate`、`active`、`trunks_used`、`duration_ms`、`reasons`。`call_events.jsonl`每行是一个独立JSON对象，包含`scenario`和Project日志快照字段：`time_ms`、`event`、`calls`、`hooks`、`waiting`、`owners`、`tables`、`records`、`stats`。文件编码为UTF-8；时间和计数使用整数，未应答的`answer_ms`及不存在的`trunk`使用JSON `null`，不得将其写成字符串。
+
 资源耗尽图：三位用户同时摘机，400ms前两通占用T1、T2，第三通NO_TRUNK；800ms前两通应答，中继占用保持2。统计应为attempts=3、answered=2、completed=1、active=2、answer_rate=2/3、trunks_used=2，唯一结束原因NO_TRUNK。当前已结束话单总时长为0，因为两通成功呼叫仍在进行。
 
 释放复用图：400ms占用T1，800ms应答，1200ms外线挂机释放，1700ms新呼叫再次占用T1，2100ms应答，占用曲线为0、1、0、1。第一条话单时长为400ms。
@@ -141,7 +174,7 @@ git push origin main
 
 若使用功能分支，将main替换为实际分支名。打开Fork的Contribute / Open pull request，base选择jwentong/experiment04的main，head选择自己的工作分支。
 
-PR标题必须是：现代交换实验04-本人姓名-完整学号。姓名和学号必须与名单一致。仅Push到Fork不会触发教师仓库评分，必须创建PR。后续向同一PR分支Push即可自动重评，不要重复创建PR。
+当前自动评分脚本通过PR标题“现代交换实验04-本人姓名-完整学号”匹配班级名单；姓名和学号必须与名单一致。该标题会公开个人信息，只有在获得相应授权且教师确认公开发布符合学校隐私要求时才可使用。未经授权时不要创建包含姓名和完整学号的公开PR；教师须先配置受限访问及不暴露身份信息的匹配、发布流程。仅Push到Fork不会触发教师仓库评分；在允许公开身份信息的配置下，创建PR后向同一PR分支Push即可自动重评，不要重复创建PR。
 
 在教师仓库点击Actions，打开“实验四自动评分”的运行记录，再看Summary下的全班成绩表。也可查看PR机器人评论、Issue #1实时表以及class-gradebook附件中的HTML/CSV。未提交者也保留一行；空白分数不等于0分。Actions绿色表示评分流程运行成功，不表示满分。
 
