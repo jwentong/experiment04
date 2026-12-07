@@ -1,0 +1,28 @@
+start: 2026-12-07T10:21:25.155135+08:00
+command: E:\Prd\test4\experiment04\.venv\Scripts\python.exe -m pytest student_tests/test_project_edges.py::test_busy_failure_does_not_mark_another_calls_peer_waiting -q
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_busy_failure_does_not_mark_another_calls_peer_waiting __________
+
+    def test_busy_failure_does_not_mark_another_calls_peer_waiting():
+        switch = connected()
+        before = (dict(switch.pool.owners), set(switch.waiting), dict(switch.hooks))
+        dial(switch, '1003', '1002', 900)
+        switch.run(1300)
+        assert switch.calls['C2'].reason == 'USER_BUSY'
+        assert switch.pool.owners == before[0]
+>       assert switch.waiting == before[1] | {'1003'}
+E       AssertionError: assert {'1002', '1003'} == {'1003'}
+E         
+E         Extra items in the left set:
+E         '1002'
+E         Use -v to get more diff
+
+student_tests\test_project_edges.py:16: AssertionError
+=========================== short test summary info ===========================
+FAILED student_tests/test_project_edges.py::test_busy_failure_does_not_mark_another_calls_peer_waiting
+1 failed in 0.14s
+
+exit_code: 1
+end: 2026-12-07T10:21:25.611683+08:00

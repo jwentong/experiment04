@@ -1,0 +1,8 @@
+start: 2026-12-07T10:19:50.689198+08:00
+command: E:\Prd\test4\experiment04\.venv\Scripts\python.exe -m pytest grading/test_routing.py student_tests/test_routing_edges.py -q
+
+........                                                                 [100%]
+8 passed in 0.10s
+
+exit_code: 0
+end: 2026-12-07T10:19:51.096115+08:00

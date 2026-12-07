@@ -1,0 +1,37 @@
+start: 2026-12-07T10:20:19.871919+08:00
+command: E:\Prd\test4\experiment04\.venv\Scripts\python.exe -m pytest student_tests/test_project_contention.py -q
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_trunk_exhaustion_preserves_connected_calls_and_reuses_released_trunk __
+
+    def test_trunk_exhaustion_preserves_connected_calls_and_reuses_released_trunk():
+        switch = Project()
+        dial(switch, '1001', '9001')
+        dial(switch, '1002', '9002')
+        switch.enqueue(800, 'ANSWER', call_id='C1')
+        switch.enqueue(800, 'ANSWER', call_id='C2')
+>       switch.run(800)
+
+student_tests\test_project_contention.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\kernel.py:44: in run
+    self.now,_,event=heapq.heappop(self.queue);self.handle(event)
+                                               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.project.Project object at 0x0000025411BC2C30>
+e = {'kind': 'OFFHOOK', 'user': '1001', 'value': None, 'call_id': None, ...}
+
+    def handle(self, e):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\project.py:25: NotImplementedError
+=========================== short test summary info ===========================
+FAILED student_tests/test_project_contention.py::test_trunk_exhaustion_preserves_connected_calls_and_reuses_released_trunk
+1 failed in 0.77s
+
+exit_code: 1
+end: 2026-12-07T10:20:20.972357+08:00
