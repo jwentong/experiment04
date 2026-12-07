@@ -10,4 +10,4 @@
 实现前运行`python -m pytest student_tests\\test_project_edges.py -q`，两项测试因ResourcePool.acquire和Project.handle抛出NotImplementedError失败。首次运行时环境没有pytest，随后按requirements.txt安装依赖并重跑。完成实现后，针对性测试通过；完整测试第一次运行的六项失败是因为过程文档尚未创建。补齐文档后，`python -m pytest grading student_tests -q`全套52项通过。
 
 ## 验证证据
-实现后的命令`python -m pytest grading\\test_routing.py grading\\test_resources.py grading\\test_records.py grading\\test_project.py student_tests -q`通过40项；`python -m src.run_experiment`输出20/20并生成五个results文件；`python -m pytest grading student_tests -q`通过52项。没有创建Git提交，因此本记录不声称存在提交编号。
+实现后的命令`python -m pytest grading\\test_routing.py grading\\test_resources.py grading\\test_records.py grading\\test_project.py student_tests -q`通过40项；`python -m src.run_experiment`输出20/20并生成五个results文件；`python -m pytest grading student_tests -q`通过52项。已创建本地实现提交`f45d4c786ecc858619b23d627712a79cef544954`，尚未推送；该提交编号仅用于本地记录。
