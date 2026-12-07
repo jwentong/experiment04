@@ -1,0 +1,16 @@
+{
+  "experiment_score": 70,
+  "report_score": 30,
+  "sha": "2c59c0abb891d82df3c5ee3d97d322402167e894",
+  "score": 100,
+  "status": "已评分",
+  "identity": {
+    "status": "matched",
+    "student_id": "2025280305",
+    "name": "杨欣"
+  },
+  "run_url": "https://github.com/jwentong/experiment04/actions/runs/47738769900",
+  "comment_url": "https://github.com/jwentong/experiment04/pull/8#issuecomment-7470242179",
+  "comment_updated_at": "2026-12-07T02:55:39Z",
+  "note": "补齐班级前版本的实际云端评分快照；后续版本以PR最新评分为准。"
+}

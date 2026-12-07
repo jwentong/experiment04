@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from src.resources import ResourcePool; ResourcePool().acquire('C1',['trunk:T1'])
+                                            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\Codex\2026-12-07\bang-wo\outputs\experiment04\src\resources.py", line 10, in acquire
+    raise NotImplementedError('请完成实验四任务')
+NotImplementedError: 请完成实验四任务

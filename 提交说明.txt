@@ -1,0 +1,36 @@
+实验四：小型数字程控交换机综合项目
+姓名：杨欣
+完整学号：2025280305
+班级：现代交换原理-星期一致理楼L3-714
+GitHub账号：SofiaRuby845
+
+提交已完成：
+教师仓库PR：https://github.com/jwentong/experiment04/pull/8
+PR标题：现代交换实验04-杨欣-2025280305
+本人Fork：https://github.com/SofiaRuby845/experiment04
+工作分支：submission-2025280305
+接收分支：jwentong/experiment04 的 main
+首次GitHub提交：48c681052816d769dc0dc9df4c54b6a0679b001d
+后续补充继续推送到同一分支，不重复创建PR。
+
+本项目包含四个指定实现源码、五份Markdown过程文档、自拟测试、五份实际运行结果，以及用于人工复核的证据和报告。
+本地验收为20/20场景、58项测试通过。云端状态与最终分数以PR页面及教师Actions为准：https://github.com/jwentong/experiment04/actions 。本说明不将本地测试通过视为云端成绩。
+班级已按用户原文补齐；实验日期栏记录的是本次仿真整理日期，不代表到场实验日期。
+
+原始证据说明：
+evidence/tdd_red.txt、tdd_green.txt、final_tests.txt等日志及verification.json保留本地阶段的原始状态。verification.json中的cloud_submission=not performed只说明首次本地验证时尚未提交，不描述当前PR状态。
+d531c1f、0ae7fdd、c29975b等旧SHA是本地开发提交编号，可从开发历史.bundle复核；它们不是本次Fork工作分支的提交编号。
+如需查看原始本地Git历史，可在新的目录执行：git clone 开发历史.bundle 实验四开发记录。
+
+本地运行方法（在本目录打开PowerShell，使用Python 3.10或以上）：
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.run_experiment
+.\.venv\Scripts\python.exe -m pytest grading student_tests -q
+.\.venv\Scripts\python.exe -m src.server
+然后打开 http://127.0.0.1:8040 。
+
+主要结果：results/scenario_results.json、call_events.jsonl、cdr.json、metrics.json、resource_timeline.png。
+教师评分流程只提取指定源码、五份Markdown、自拟测试和五份结果；evidence、Word报告及开发历史.bundle供人工查看。
+
+本次补全：班级、模块关系图、二十场景逐项验收、关键请求原文及历史云端评分证据。继续使用原PR #8，不重复创建PR。

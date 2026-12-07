@@ -1,0 +1,46 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________________ test_atomic_conflict_preserves_all_owners __________________
+
+    def test_atomic_conflict_preserves_all_owners():
+        pool = ResourcePool()
+>       pool.acquire('C1', ['trunk:T1'])
+
+student_tests\test_boundaries.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x000001F040D85550>, call_id = 'C1'
+keys = ['trunk:T1']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+_________ test_local_priority_and_longest_prefix_with_custom_numbers __________
+
+    def test_local_priority_and_longest_prefix_with_custom_numbers():
+        users = ['21', '91']
+        routes = [dict(prefix='9', length=2, group='A'),
+                  dict(prefix='98', length=3, group='B'),
+                  dict(prefix='9', length=3, group='OUT')]
+>       assert resolve('91', '21', users, routes) == dict(kind='LOCAL', target='91')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_boundaries.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+digits = '91', caller = '21', users = ['21', '91']
+routes = [{'prefix': '9', 'length': 2, 'group': 'A'}, {'prefix': '98', 'length': 3, 'group': 'B'}, {'prefix': '9', 'length': 3, 'group': 'OUT'}]
+
+    def resolve(digits, caller, users, routes):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\routing.py:5: NotImplementedError
+=========================== short test summary info ===========================
+FAILED student_tests/test_boundaries.py::test_atomic_conflict_preserves_all_owners
+FAILED student_tests/test_boundaries.py::test_local_priority_and_longest_prefix_with_custom_numbers
+2 failed in 0.22s

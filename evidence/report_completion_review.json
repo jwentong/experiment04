@@ -1,0 +1,18 @@
+{
+  "student_name": "杨欣",
+  "student_id": "2025280305",
+  "class": "现代交换原理-星期一致理楼L3-714",
+  "checked_against": "教师PRD第9节及原Word报告模板",
+  "word_pages": 6,
+  "visual_review": "全部六页经Word导出后检查，图中文字无溢出",
+  "report_tests": "6 passed; evidence/report_completion_tests.txt",
+  "changes": [
+    "班级",
+    "模块关系图",
+    "20场景逐项验收",
+    "真实关键请求",
+    "历史云端评分快照"
+  ],
+  "pr": "https://github.com/jwentong/experiment04/pull/8",
+  "previous_graded_sha": "2c59c0abb891d82df3c5ee3d97d322402167e894"
+}

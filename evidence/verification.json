@@ -1,0 +1,13 @@
+{
+  "source_commit": "896d74990a3439f60526ee929dffe77058b7145b",
+  "unchanged_teacher_files": 42,
+  "scenarios": 20,
+  "scenario_total": 20,
+  "event_rows": 150,
+  "student_test_cases": 8,
+  "all_pytest_cases": 58,
+  "word_pages": 6,
+  "visual_review": "All six pages inspected after native Word PDF rendering",
+  "http_smoke": "passed",
+  "cloud_submission": "not performed"
+}

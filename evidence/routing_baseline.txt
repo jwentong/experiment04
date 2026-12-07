@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from src.routing import resolve; resolve('91','21',['21','91'],[])
+                                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Codex\2026-12-07\bang-wo\outputs\experiment04\src\routing.py", line 5, in resolve
+    raise NotImplementedError('请完成实验四任务')
+NotImplementedError: 请完成实验四任务
