@@ -1,0 +1,97 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+___________________ test_partial_acquire_leaves_no_residue ____________________
+
+    def test_partial_acquire_leaves_no_residue():
+        pool = ResourcePool()
+>       assert pool.acquire('C1', ['trunk:T1', 'user:1001'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_resources_atomic.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x0000022CFE8BD7F0>, call_id = 'C1'
+keys = ['trunk:T1', 'user:1001']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+______________ test_duplicate_keys_rejected_without_side_effect _______________
+
+    def test_duplicate_keys_rejected_without_side_effect():
+        pool = ResourcePool()
+        try:
+>           pool.acquire('C1', ['user:1001', 'user:1001'])
+
+student_tests\test_resources_atomic.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x0000022CE5F79A90>, call_id = 'C1'
+keys = ['user:1001', 'user:1001']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+_____________________ test_no_trunk_keeps_connected_calls _____________________
+
+    def test_no_trunk_keeps_connected_calls():
+        s = Project()
+        dial(s, '1001', '9001')
+        dial(s, '1002', '9002')
+        dial(s, '1003', '9003')
+        s.enqueue(800, 'ANSWER', call_id='C1')
+        s.enqueue(800, 'ANSWER', call_id='C2')
+>       s.run(800)
+
+student_tests\test_trunk_pressure.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\kernel.py:44: in run
+    self.now,_,event=heapq.heappop(self.queue);self.handle(event)
+                                               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.project.Project object at 0x0000022CFEB104A0>
+e = {'kind': 'OFFHOOK', 'user': '1001', 'value': None, 'call_id': None, ...}
+
+    def handle(self, e):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\project.py:25: NotImplementedError
+_______________________ test_stale_dial_timeout_ignored _______________________
+
+    def test_stale_dial_timeout_ignored():
+        s = Project()
+        dial(s, '1001', '1002')
+        s.enqueue(800, 'OFFHOOK', '1002')
+>       s.run(800)
+
+student_tests\test_trunk_pressure.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\kernel.py:44: in run
+    self.now,_,event=heapq.heappop(self.queue);self.handle(event)
+                                               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.project.Project object at 0x0000022CFEAF3C20>
+e = {'kind': 'OFFHOOK', 'user': '1001', 'value': None, 'call_id': None, ...}
+
+    def handle(self, e):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\project.py:25: NotImplementedError
+=========================== short test summary info ===========================
+FAILED student_tests/test_resources_atomic.py::test_partial_acquire_leaves_no_residue
+FAILED student_tests/test_resources_atomic.py::test_duplicate_keys_rejected_without_side_effect
+FAILED student_tests/test_trunk_pressure.py::test_no_trunk_keeps_connected_calls
+FAILED student_tests/test_trunk_pressure.py::test_stale_dial_timeout_ignored
+4 failed in 0.21s
