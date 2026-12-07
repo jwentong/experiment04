@@ -1,0 +1,52 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_________________ test_partial_acquire_leaves_nothing_behind __________________
+
+    def test_partial_acquire_leaves_nothing_behind():
+        pool = ResourcePool()
+>       assert pool.acquire('A', ['user:1001', 'trunk:T1']) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_resource_competition.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x000001A3DDE152B0>, call_id = 'A'
+keys = ['user:1001', 'trunk:T1']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+________________ test_busy_call_does_not_damage_connected_call ________________
+
+    def test_busy_call_does_not_damage_connected_call():
+        """第二通打向已接通的分机时，只能得到 USER_BUSY，不得拆掉原有话路。"""
+        s = Project()
+        s.enqueue(0, 'OFFHOOK', '1001')
+        for i, digit in enumerate('1002', 1):
+            s.enqueue(i * 100, 'DIGIT', '1001', digit)
+        s.enqueue(800, 'OFFHOOK', '1002')
+>       s.run(800)
+
+student_tests\test_resource_competition.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\kernel.py:44: in run
+    self.now,_,event=heapq.heappop(self.queue);self.handle(event)
+                                               ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.project.Project object at 0x000001A3DDE15A90>
+e = {'kind': 'OFFHOOK', 'user': '1001', 'value': None, 'call_id': None, ...}
+
+    def handle(self, e):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\project.py:25: NotImplementedError
+=========================== short test summary info ===========================
+FAILED student_tests/test_resource_competition.py::test_partial_acquire_leaves_nothing_behind
+FAILED student_tests/test_resource_competition.py::test_busy_call_does_not_damage_connected_call
+2 failed in 0.31s
