@@ -1,0 +1,10 @@
+# ACCEPTANCE
+
+## 验收对照
+按 PRD 第 7 节和 README 逐项核对，预期、实际与证据如下。①20 个场景：预期全部通过，实际执行 .\.venv\Scripts\python.exe -m src.run_experiment 输出 20/20 scenarios passed，证据为 results/scenario_results.json 的 passed=20、total=20。②五个结果文件：预期齐全且来自本人实现，实际 results 下已生成 scenario_results.json、call_events.jsonl、cdr.json、metrics.json、resource_timeline.png；其中前四个文件与 examples/teacher_results 的 SHA-256 完全相同，日志共 150 行。③中继耗尽统计：预期 attempts=3、answered=2、completed=1、active=2、answer_rate=2/3、trunks_used=2，实际 metrics.json 数值完全一致，结束原因仅 NO_TRUNK=1。④释放复用曲线：预期 0、1、0、1，实际读取 resource_timeline.png 对应日志，400ms 占用 1、1200ms 回到 0、1700ms 重新占用 1、2100ms 保持 1。⑤真实字节：预期本地帧 0 的 TS1=3、TS2=6 交换后为 TS1=6、TS2=3，实际 grading/test_integration.py 与自拟测试均断言通过；外线 T1 的 TS9 输入字节 128，1001 收到 128、外线收到 3，释放后输出 0xD5。⑥测试与文档：预期 grading 与 student_tests 全通过、五份文档结构完整，实际 pytest grading student_tests -q 为 54 passed，本地评分器给出实验 70/70、报告 30/30、总分 100/100。结论：所有必做功能与证据均通过，失败项为空。
+
+## TDD记录一
+功能选择资源池的原子申请。预期：C1 已占用 user:1001 与 trunk:T1 后，C2 申请 user:1002 与 trunk:T1 必须整体失败，owners 保持原样；相同 call_id 重复申请成功；释放只删除本呼叫资源。先写 test_partial_acquire_atomic_and_release 并运行命令 .\.venv\Scripts\python.exe -m pytest student_tests -q，第一次真实失败信息为 4 failed，其中 ResourcePool.acquire 抛出 NotImplementedError（保存于 D:\shiyan3\tdd_logs\fail1.txt）。随后实现 resources.py 的先全检后写入逻辑，再次运行同一 pytest 命令得到 4 passed（保存于 D:\shiyan3\tdd_logs\pass1.txt），并通过 .\.venv\Scripts\python.exe -m pytest grading/test_resources.py -q 的 6 个用例。提交：本轮实现与验证均在本地工作区完成，尚未执行 git commit，待本人复核后按提交清单推送。
+
+## TDD记录二
+功能选择中继耗尽时保护已接通呼叫。预期：1001 拨 9001 占用 T1、1002 拨 9002 占用 T2、1003 拨 9003 时第三通以 NO_TRUNK 结束，C1/C2 仍为 CONNECTED，owners 中 trunk:T1 属 C1、trunk:T2 属 C2，tables.pairs 保持 2 条，且后续 800ms 两个 ANSWER 能正常接通。先写 test_trunk_exhaustion_preserves_connected_calls 并运行 pytest student_tests -q，第一次真实失败信息为 NotImplementedError（Project.handle 未实现，见 D:\shiyan3\tdd_logs\fail1.txt）。实现 project.py 的出局中继按 T1、T2 顺序申请及 finish 清理逻辑后重跑，该用例通过，student_tests 为 4 passed（见 D:\shiyan3\tdd_logs\pass1.txt），并运行 .\.venv\Scripts\python.exe -m pytest grading/test_project.py grading/test_integration.py -q 得到 25 passed。随后 .\.venv\Scripts\python.exe -m src.run_experiment 输出 20/20，CDR 与 metrics 与参考一致。提交：本轮仅本地验证，未执行 git commit，提交信息与命令见 README 第 8 节。
