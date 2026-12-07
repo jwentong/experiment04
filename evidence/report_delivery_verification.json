@@ -1,0 +1,33 @@
+{
+  "time": "2026-12-07T10:29:22.437776+08:00",
+  "word_zip_valid": true,
+  "embedded_images": 6,
+  "pdf_pages": 12,
+  "pdf_page_text_lengths": [
+    281,
+    1593,
+    1010,
+    947,
+    2122,
+    2005,
+    1264,
+    94,
+    82,
+    84,
+    72,
+    839
+  ],
+  "markdown_copies_match": true,
+  "result_copies_match": true,
+  "head_unchanged": "896d74990a3439f60526ee929dffe77058b7145b",
+  "staged_files": [],
+  "modified_tracked_files": [
+    "src/project.py",
+    "src/records.py",
+    "src/resources.py",
+    "src/routing.py"
+  ],
+  "tests": "63 passed",
+  "scenarios": "20/20",
+  "local_rule_score": "100/100; not remote teacher grade"
+}

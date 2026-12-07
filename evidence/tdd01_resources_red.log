@@ -1,0 +1,50 @@
+start: 2026-12-07T10:19:10.449627+08:00
+command: E:\Prd\test4\experiment04\.venv\Scripts\python.exe -m pytest student_tests/test_resources_atomic.py -q
+
+FF                                                                       [100%]
+================================== FAILURES ===================================
+___________ test_conflict_preserves_earlier_owner_and_all_free_keys ___________
+
+    def test_conflict_preserves_earlier_owner_and_all_free_keys():
+        pool = ResourcePool()
+>       assert pool.acquire('existing', ['trunk:T1'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_resources_atomic.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x000001C8AFB26BD0>
+call_id = 'existing', keys = ['trunk:T1']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+________ test_duplicate_generator_keys_leave_existing_ownership_intact ________
+
+    def test_duplicate_generator_keys_leave_existing_ownership_intact():
+        pool = ResourcePool()
+>       assert pool.acquire('existing', ['user:1001'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+student_tests\test_resources_atomic.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.resources.ResourcePool object at 0x000001C8AFB27380>
+call_id = 'existing', keys = ['user:1001']
+
+    def acquire(self, call_id, keys):
+        """按README中的接口约定与验收场景实现。"""
+>       raise NotImplementedError('请完成实验四任务')
+E       NotImplementedError: 请完成实验四任务
+
+src\resources.py:10: NotImplementedError
+=========================== short test summary info ===========================
+FAILED student_tests/test_resources_atomic.py::test_conflict_preserves_earlier_owner_and_all_free_keys
+FAILED student_tests/test_resources_atomic.py::test_duplicate_generator_keys_leave_existing_ownership_intact
+2 failed in 0.06s
+
+exit_code: 1
+end: 2026-12-07T10:19:10.844519+08:00

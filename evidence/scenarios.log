@@ -1,0 +1,7 @@
+start: 2026-12-07T10:20:56.868319+08:00
+command: E:\Prd\test4\experiment04\.venv\Scripts\python.exe -m src.run_experiment
+
+20/20 scenarios passed
+
+exit_code: 0
+end: 2026-12-07T10:20:57.834620+08:00

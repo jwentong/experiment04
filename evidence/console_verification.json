@@ -1,0 +1,446 @@
+{
+  "checkpoints": [
+    {
+      "name": "本地应答",
+      "snapshot": {
+        "time_ms": 0,
+        "calls": [
+          {
+            "call_id": "C1",
+            "caller": "1001",
+            "start_ms": 0,
+            "digits": "1002",
+            "callee": "1002",
+            "state": "CONNECTED",
+            "token": 4,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": null,
+            "reason": "",
+            "trunk": null
+          }
+        ],
+        "hooks": {
+          "1001": 1,
+          "1002": 1,
+          "1003": 0,
+          "1004": 0,
+          "1005": 0,
+          "1006": 0,
+          "1007": 0,
+          "1008": 0
+        },
+        "waiting": [],
+        "owners": {
+          "user:1001": "C1",
+          "user:1002": "C1"
+        },
+        "tables": {
+          "t_maps": [
+            {
+              "2": 1,
+              "1": 2
+            },
+            {}
+          ],
+          "s_map": {
+            "0:2": 0,
+            "0:1": 0
+          },
+          "pairs": {
+            "C1": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        },
+        "records": [],
+        "stats": {
+          "attempts": 1,
+          "answered": 1,
+          "completed": 0,
+          "answer_rate": 1.0,
+          "active": 1,
+          "trunks_used": 0,
+          "duration_ms": 0,
+          "reasons": {}
+        }
+      },
+      "screenshot": "console_local_connected.png"
+    },
+    {
+      "name": "本地1000ms话单及对端等待挂机",
+      "snapshot": {
+        "time_ms": 1000,
+        "calls": [
+          {
+            "call_id": "C1",
+            "caller": "1001",
+            "start_ms": 0,
+            "digits": "1002",
+            "callee": "1002",
+            "state": "ENDED",
+            "token": 5,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": 1000,
+            "reason": "NORMAL_CLEAR",
+            "trunk": null
+          }
+        ],
+        "hooks": {
+          "1001": 0,
+          "1002": 1,
+          "1003": 0,
+          "1004": 0,
+          "1005": 0,
+          "1006": 0,
+          "1007": 0,
+          "1008": 0
+        },
+        "waiting": [
+          "1002"
+        ],
+        "owners": {},
+        "tables": {
+          "t_maps": [
+            {},
+            {}
+          ],
+          "s_map": {},
+          "pairs": {}
+        },
+        "records": [
+          {
+            "call_id": "C1",
+            "caller": "1001",
+            "callee": "1002",
+            "start_ms": 0,
+            "answer_ms": 0,
+            "end_ms": 1000,
+            "duration_ms": 1000,
+            "reason": "NORMAL_CLEAR",
+            "trunk": null
+          }
+        ],
+        "stats": {
+          "attempts": 1,
+          "answered": 1,
+          "completed": 1,
+          "answer_rate": 1.0,
+          "active": 0,
+          "trunks_used": 0,
+          "duration_ms": 1000,
+          "reasons": {
+            "NORMAL_CLEAR": 1
+          }
+        }
+      },
+      "screenshot": "console_local_cdr.png"
+    },
+    {
+      "name": "中继耗尽保留两通已接通呼叫",
+      "snapshot": {
+        "time_ms": 0,
+        "calls": [
+          {
+            "call_id": "C1",
+            "caller": "1001",
+            "start_ms": 0,
+            "digits": "9001",
+            "callee": "9001",
+            "state": "CONNECTED",
+            "token": 4,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": null,
+            "reason": "",
+            "trunk": "T1"
+          },
+          {
+            "call_id": "C2",
+            "caller": "1002",
+            "start_ms": 0,
+            "digits": "9002",
+            "callee": "9002",
+            "state": "CONNECTED",
+            "token": 4,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": null,
+            "reason": "",
+            "trunk": "T2"
+          },
+          {
+            "call_id": "C3",
+            "caller": "1003",
+            "start_ms": 0,
+            "digits": "9003",
+            "callee": "9003",
+            "state": "ENDED",
+            "token": 2,
+            "timer_kind": null,
+            "answer_ms": null,
+            "end_ms": 0,
+            "reason": "NO_TRUNK",
+            "trunk": null
+          }
+        ],
+        "hooks": {
+          "1001": 1,
+          "1002": 1,
+          "1003": 1,
+          "1004": 0,
+          "1005": 0,
+          "1006": 0,
+          "1007": 0,
+          "1008": 0
+        },
+        "waiting": [
+          "1003"
+        ],
+        "owners": {
+          "user:1001": "C1",
+          "trunk:T1": "C1",
+          "user:1002": "C2",
+          "trunk:T2": "C2"
+        },
+        "tables": {
+          "t_maps": [
+            {
+              "9": 1,
+              "10": 2
+            },
+            {
+              "1": 9,
+              "2": 10
+            }
+          ],
+          "s_map": {
+            "1:9": 0,
+            "0:1": 1,
+            "1:10": 0,
+            "0:2": 1
+          },
+          "pairs": {
+            "C1": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                9
+              ]
+            ],
+            "C2": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                10
+              ]
+            ]
+          }
+        },
+        "records": [
+          {
+            "call_id": "C3",
+            "caller": "1003",
+            "callee": "9003",
+            "start_ms": 0,
+            "answer_ms": null,
+            "end_ms": 0,
+            "duration_ms": 0,
+            "reason": "NO_TRUNK",
+            "trunk": null
+          }
+        ],
+        "stats": {
+          "attempts": 3,
+          "answered": 2,
+          "completed": 1,
+          "answer_rate": 0.6666666666666666,
+          "active": 2,
+          "trunks_used": 2,
+          "duration_ms": 0,
+          "reasons": {
+            "NO_TRUNK": 1
+          }
+        }
+      },
+      "screenshot": "console_trunk_exhaustion.png"
+    },
+    {
+      "name": "释放后新呼叫复用T1",
+      "snapshot": {
+        "time_ms": 0,
+        "calls": [
+          {
+            "call_id": "C1",
+            "caller": "1001",
+            "start_ms": 0,
+            "digits": "9001",
+            "callee": "9001",
+            "state": "ENDED",
+            "token": 5,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": 0,
+            "reason": "NORMAL_CLEAR",
+            "trunk": "T1"
+          },
+          {
+            "call_id": "C2",
+            "caller": "1002",
+            "start_ms": 0,
+            "digits": "9002",
+            "callee": "9002",
+            "state": "CONNECTED",
+            "token": 4,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": null,
+            "reason": "",
+            "trunk": "T2"
+          },
+          {
+            "call_id": "C3",
+            "caller": "1003",
+            "start_ms": 0,
+            "digits": "9003",
+            "callee": "9003",
+            "state": "ENDED",
+            "token": 2,
+            "timer_kind": null,
+            "answer_ms": null,
+            "end_ms": 0,
+            "reason": "NO_TRUNK",
+            "trunk": null
+          },
+          {
+            "call_id": "C4",
+            "caller": "1003",
+            "start_ms": 0,
+            "digits": "9004",
+            "callee": "9004",
+            "state": "CONNECTED",
+            "token": 4,
+            "timer_kind": null,
+            "answer_ms": 0,
+            "end_ms": null,
+            "reason": "",
+            "trunk": "T1"
+          }
+        ],
+        "hooks": {
+          "1001": 1,
+          "1002": 1,
+          "1003": 1,
+          "1004": 0,
+          "1005": 0,
+          "1006": 0,
+          "1007": 0,
+          "1008": 0
+        },
+        "waiting": [
+          "1001"
+        ],
+        "owners": {
+          "user:1002": "C2",
+          "trunk:T2": "C2",
+          "user:1003": "C4",
+          "trunk:T1": "C4"
+        },
+        "tables": {
+          "t_maps": [
+            {
+              "10": 2,
+              "9": 3
+            },
+            {
+              "2": 10,
+              "3": 9
+            }
+          ],
+          "s_map": {
+            "1:10": 0,
+            "0:2": 1,
+            "1:9": 0,
+            "0:3": 1
+          },
+          "pairs": {
+            "C2": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                10
+              ]
+            ],
+            "C4": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                9
+              ]
+            ]
+          }
+        },
+        "records": [
+          {
+            "call_id": "C3",
+            "caller": "1003",
+            "callee": "9003",
+            "start_ms": 0,
+            "answer_ms": null,
+            "end_ms": 0,
+            "duration_ms": 0,
+            "reason": "NO_TRUNK",
+            "trunk": null
+          },
+          {
+            "call_id": "C1",
+            "caller": "1001",
+            "callee": "9001",
+            "start_ms": 0,
+            "answer_ms": 0,
+            "end_ms": 0,
+            "duration_ms": 0,
+            "reason": "NORMAL_CLEAR",
+            "trunk": "T1"
+          }
+        ],
+        "stats": {
+          "attempts": 4,
+          "answered": 3,
+          "completed": 2,
+          "answer_rate": 0.75,
+          "active": 2,
+          "trunks_used": 2,
+          "duration_ms": 0,
+          "reasons": {
+            "NO_TRUNK": 1,
+            "NORMAL_CLEAR": 1
+          }
+        }
+      },
+      "screenshot": "console_trunk_reuse.png"
+    }
+  ],
+  "page_errors": [],
+  "passed": true
+}

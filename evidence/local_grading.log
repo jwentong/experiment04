@@ -1,0 +1,15 @@
+start: 2026-12-07T10:24:43.310640+08:00
+command: E:\Prd\test4\experiment04\.venv\Scripts\python.exe -m grading.run_grading --local
+
+实验 70.0/70，报告 30.0/30，总分 100.0/100
+
+routing: 10.0/10，6/6，completed
+resources: 15.0/15，6/6，completed
+project: 20.0/20，20/20，completed
+records: 10.0/10，6/6，completed
+integration: 10.0/10，5/5，completed
+student_submission: 5.0/5，1/1，completed
+report: 30.0/30，6/6，completed
+
+exit_code: 0
+end: 2026-12-07T10:24:46.548167+08:00
