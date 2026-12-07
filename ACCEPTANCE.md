@@ -30,7 +30,7 @@
 
 命令：`python -m pytest student_tests -q -p no:cacheprovider`
 
-提交：e819d60
+提交：33fbe29
 
 ## TDD记录二
 
@@ -46,4 +46,4 @@
 
 命令：`python -m pytest grading student_tests -q -p no:cacheprovider`
 
-提交：e819d60
+提交：33fbe29
