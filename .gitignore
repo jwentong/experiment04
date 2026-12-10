@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .grade/
 .teacher/
+.report_work/
 results/*
 !results/README.md
 tracking/
