@@ -57,8 +57,10 @@ def para_html(p, z, rels):
         if pstyle is not None:
             style = pstyle.get(q(W, "val"))
         keep_next = ppr.find(q(W, "keepNext")) is not None
+        page_break_before = ppr.find(q(W, "pageBreakBefore")) is not None
     else:
         keep_next = False
+        page_break_before = False
     align_node = ppr.find(q(W, "jc")) if ppr is not None else None
     align = align_node.get(q(W, "val")) if align_node is not None else "left"
 
@@ -98,6 +100,8 @@ def para_html(p, z, rels):
     classes = [tag, align]
     if keep_next:
         classes.append("keep-next")
+    if page_break_before:
+        classes.append("page-break-before")
     cls = f' class="{" ".join(classes)}"'
     return f"<p{cls}>{''.join(pieces)}</p>"
 
@@ -150,6 +154,7 @@ def main():
     .italic { font-style:italic; }
     .page-break { break-after: page; height:0; }
     .keep-next { break-after: avoid; }
+    .page-break-before { break-before: page; page-break-before: always; }
     table { width:100%; border-collapse:collapse; table-layout:fixed; margin:2pt 0 8pt; }
     table.keep { break-inside: avoid; }
     td { border:1px solid #d9d9d9; padding:4pt 5pt; vertical-align:middle; font-size:9pt; line-height:1.3; }
