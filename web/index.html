@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>小型数字程控交换机</title>
+<style>body{font:18px SimSun,serif;color:#183a60;margin:32px;background:#f5f8fb}h1{font-size:30px}button,input,select{font:inherit;padding:8px;margin:5px}section{background:white;padding:20px;margin:18px 0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd8e5;padding:9px;text-align:left}#error{color:#b42318}pre{white-space:pre-wrap}</style>
+<h1>小型数字程控交换机</h1><p>8个分机，2条模拟中继。逻辑时间按操作推进。</p>
+<section><select id="user"></select><button onclick="send('OFFHOOK')">摘机 / 应答</button><input id="digits" value="1002" aria-label="被叫号码"><button onclick="dial()">拨号</button><button onclick="send('ONHOOK')">挂机</button><button onclick="send('ADVANCE',{ms:1000})">推进1秒</button><button onclick="send('ADVANCE',{ms:10000})">推进10秒</button><button onclick="send('RESET')">重置</button><p id="error"></p></section>
+<section><h2>分机与资源</h2><div id="stats"></div><pre id="users"></pre><pre id="owners"></pre></section>
+<section><h2>呼叫状态</h2><div id="calls"></div></section><section><h2>话单</h2><div id="records"></div></section>
+<script>
+const el=id=>document.getElementById(id);for(let i=1001;i<=1008;i++)el('user').add(new Option(i,i));
+function table(rows,cols,target){let t=document.createElement('table'),h=t.insertRow();cols.forEach(k=>{let c=document.createElement('th');c.textContent=k;h.append(c)});rows.forEach(r=>{let tr=t.insertRow();cols.forEach(k=>tr.insertCell().textContent=r[k]??'');if(target==='calls'&&r.trunk&&r.state!=='ENDED'){let cell=tr.insertCell();['ANSWER','HANGUP'].forEach(kind=>{let b=document.createElement('button');b.textContent=kind==='ANSWER'?'模拟外线应答':'外线挂机';b.onclick=()=>send(kind,{call_id:r.call_id});cell.append(b)})}});el(target).replaceChildren(t)}
+function render(s){el('stats').textContent=`时间 ${s.time_ms??0} ms；呼叫 ${s.stats.attempts}；应答 ${s.stats.answered}；活动 ${s.stats.active}；中继 ${s.stats.trunks_used}/2`;el('users').textContent=Object.entries(s.hooks).map(([u,h])=>`${u}：${s.waiting.includes(u)?'等待挂机':h?'摘机':'挂机'}`).join('　');el('owners').textContent='资源归属：'+JSON.stringify(s.owners);table(s.calls,['call_id','caller','digits','state','trunk','reason'],'calls');table(s.records,['call_id','caller','callee','answer_ms','end_ms','duration_ms','reason'],'records')}
+async function send(kind,extra={}){el('error').textContent='';try{let r=await fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,user:el('user').value,...extra})}),s=await r.json();if(!r.ok)throw Error(s.error);render(s);return true}catch(e){el('error').textContent=e.message;return false}}
+async function dial(){for(let value of el('digits').value){if(!await send('DIGIT',{value}))break}}
+fetch('/api/state').then(async r=>{let s=await r.json();if(!r.ok)throw Error(s.error);render(s)}).catch(e=>el('error').textContent=e.message);
+</script></html>

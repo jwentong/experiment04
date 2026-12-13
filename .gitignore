@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.grade/
+.teacher/
+results/*
+!results/README.md
+tracking/
+~$*
+
+submission-work/
+reports/
+automation/roster.json
