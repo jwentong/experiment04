@@ -1,0 +1,86 @@
+{
+  "scenarios": [
+    {
+      "name": "local_pcm",
+      "passed": true
+    },
+    {
+      "name": "local_release",
+      "passed": true
+    },
+    {
+      "name": "peer_release",
+      "passed": true
+    },
+    {
+      "name": "duplicate_release",
+      "passed": true
+    },
+    {
+      "name": "wait_onhook",
+      "passed": true
+    },
+    {
+      "name": "stale_timer",
+      "passed": true
+    },
+    {
+      "name": "concurrent_local",
+      "passed": true
+    },
+    {
+      "name": "busy_preserves",
+      "passed": true
+    },
+    {
+      "name": "trunk_pcm",
+      "passed": true
+    },
+    {
+      "name": "trunk_release",
+      "passed": true
+    },
+    {
+      "name": "trunk_reuse",
+      "passed": true
+    },
+    {
+      "name": "trunk_exhaustion",
+      "passed": true
+    },
+    {
+      "name": "invalid",
+      "passed": true
+    },
+    {
+      "name": "self_call",
+      "passed": true
+    },
+    {
+      "name": "dial_timeout",
+      "passed": true
+    },
+    {
+      "name": "no_answer",
+      "passed": true
+    },
+    {
+      "name": "cancel_ringing",
+      "passed": true
+    },
+    {
+      "name": "network_failure",
+      "passed": true
+    },
+    {
+      "name": "duplicate_sample",
+      "passed": true
+    },
+    {
+      "name": "no_route",
+      "passed": true
+    }
+  ],
+  "passed": 20,
+  "total": 20
+}
