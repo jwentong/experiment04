@@ -1,0 +1,10 @@
+# PLAN
+
+## 任务分解
+任务一阅读README、模板和现有框架，明确接口、状态和验收边界。任务二实现resolve，采用ASCII数字校验、完整本地优先、最长前缀路由和合法收号前缀判断。任务三完善ResourcePool的重复申请、冲突原子性、重复键校验及按呼叫释放。任务四重构Project的OFFHOOK、DIGIT、ANSWER、ONHOOK、HANGUP、TIMEOUT和finish状态机。任务五修正make_record与summarize，并运行场景生成日志、话单、统计和资源图。任务六编写两个以上自拟反例测试、补齐过程文档并执行最终评分。
+
+## 先后依赖
+号码解析先于Project拨号决策，资源池先于呼叫振铃和中继申请，交换连接依赖正确的用户时隙映射和资源归属。状态机和计时令牌是话单与释放的共同前提；只有核心接口稳定后才能可靠运行并发和超时场景。实验结果脚本依赖20个场景全部通过，文档则依赖真实pytest命令、失败修复记录和最终提交。先完成模块级测试，再运行run_experiment，最后运行整套grading与student_tests。
+
+## 阶段验收
+阶段一完成路线分析，test_routing和test_resources应通过；阶段二完成呼叫控制，test_project的20个场景应全部passed；阶段三完成话单统计，test_records应通过并核对answer率和中继计数；阶段四运行src.run_experiment得到20/20并生成规定结果；阶段五运行python -m pytest grading student_tests -q得到完整成功；阶段六核对SPEC、PLAN、REPORT、AI_LOG、ACCEPTANCE文档结构和姓名学号，并提交到实验仓库main分支。每一阶段都有对应失败或成功证据，不伪造测试顺序。
