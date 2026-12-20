@@ -1,0 +1,10 @@
+# PLAN
+
+## 任务分解
+第一项任务实现routing.resolve：校验ASCII数字、识别完整本地号与最长前缀路由，并区分INCOMPLETE、INVALID、SELF_CALL、LOCAL、TRUNK。第二项任务实现ResourcePool.acquire和release：先检查重复键与冲突，再原子写入，释放时只删除当前呼叫归属。第三项任务实现make_record和summarize：校验ENDED状态、计算应答时长并汇总attempts、answered、completed、active、trunks_used、duration_ms与reasons。第四项任务实现Project状态机：串联摘机、收号、拨号、应答、挂机、超时、幂等清理和底层T/S接续。第五项任务补充至少两项自拟测试并运行实验导出结果。
+
+## 先后依赖
+依赖关系是routing和resources先稳定接口，Project依赖它们进行号码决策和资源申请，records依赖Call的最终状态，场景和运行结果依赖完整Project。先运行模块测试和自拟测试，再运行项目场景；场景全部通过后才生成并检查JSON、日志与资源图。文档验证依赖实际命令输出和结果文件，不根据预期提前填写成功证据。
+
+## 阶段验收
+第一阶段验收路由、资源、话单的grading测试全部通过。第二阶段验收20个Project场景全部passed，并重点核查外线中继不破坏已接通呼叫、旧TIMEOUT不改变状态、重复finish只写一条话单。第三阶段验收src.run_experiment打印20/20且生成5个要求文件。最终阶段验收grading与student_tests全量通过，五份Markdown结构中不保留模板占位提示，并核对姓名、学号和提交编号后再提交。
